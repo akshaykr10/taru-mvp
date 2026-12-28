@@ -98,6 +98,39 @@
   to = "https://nuberry.in/eula/"
   status = 301
   force = true
+# These three posts were merged into other articles on nuberry.in. Go straight
+# to the final page. Must stay above /blog/:slug, because the first match wins.
+[[redirects]]
+  from = "/blog/invest-in-childs-name"
+  to = "https://nuberry.in/blog/what-is-minor-mutual-fund/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/invest-in-childs-name/"
+  to = "https://nuberry.in/blog/what-is-minor-mutual-fund/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/500-a-month-18-years"
+  to = "https://nuberry.in/blog/mutual-funds-for-your-child/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/500-a-month-18-years/"
+  to = "https://nuberry.in/blog/mutual-funds-for-your-child/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/myths-that-delay-action"
+  to = "https://nuberry.in/blog/mutual-funds-for-your-child/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/myths-that-delay-action/"
+  to = "https://nuberry.in/blog/mutual-funds-for-your-child/"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/blog/:slug"
   to = "https://nuberry.in/blog/:slug/"
