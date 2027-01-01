@@ -37,6 +37,18 @@ router.post('/', async (req, res) => {
   if (error) {
     // Postgres unique-constraint violation code — treat duplicate as success
     if (error.code === '23505') {
+      // Already saved, but now they have agreed to updates: record the yes.
+      // A later "no" never overwrites an earlier yes; that's what unsubscribe is for.
+      if (consent_given) {
+        const { error: updateError } = await sb
+          .from('waitlist_emails')
+          .update({ consent_given: true })
+          .eq('email', email)
+        if (updateError) {
+          console.error('[waitlist] consent update error:', updateError.message)
+          return res.status(500).json({ error: 'Could not save your email. Please try again.' })
+        }
+      }
       return res.json({ ok: true, message: 'Already on the waitlist.' })
     }
     console.error('[waitlist] insert error:', error.message)
